@@ -1,2 +1,3 @@
 # sandilerasimeni.github.io
-Personal portfolio for Sandile Rasimeni, a Computer Science Honours student and aspiring software engineer.
+
+Personal portfolio for Sandile Rasimeni, Computer Science Honours Graduate and software engineer.

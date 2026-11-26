@@ -3,15 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#18251e" />
-    <meta name="description" content="Sandile Rasimeni's CV — Computer Science Honours student and aspiring software engineer." />
+    <meta name="description" content="Sandile Rasimeni, Computer Science graduate and software engineer: Kotlin, Android, Java, C#, Python" />
     <title>Sandile Rasimeni | CV</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <style>
       :root { --ink: #1d2b23; --muted: #59665d; --accent: #58782c; --line: #dce3d9; --paper: #f3f5ef; }
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.58 "DM Sans", "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
       a { color: #42651f; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
       a:hover { color: var(--ink); }
+      a:focus-visible, button:focus-visible { outline: 3px solid #536f2e; outline-offset: 3px; }
       .toolbar { width: min(900px, calc(100% - 36px)); margin: 20px auto 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; }
       .toolbar a { font-weight: 650; }
       .print-button { border: 0; border-radius: 6px; background: var(--ink); color: white; padding: 10px 15px; font: inherit; font-weight: 650; cursor: pointer; }
@@ -69,59 +70,27 @@
       <header>
         <p class="eyebrow">Curriculum vitae</p>
         <h1>Sandile Rasimeni</h1>
-        <p class="role">Computer Science Honours student · Aspiring software engineer</p>
+        <p class="role">Computer Science Honours Graduate · Nelson Mandela University</p>
         <div class="contact">
-          <span>Port Elizabeth, Eastern Cape, South Africa</span>
+          <span>South Africa</span>
           <a href="https://sandilerasimeni.github.io/">Portfolio</a>
           <a href="https://www.linkedin.com/in/sandile-rasimeni-85a072445/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/sandilerasimeni" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </header>
 
-      <section aria-labelledby="profile-heading">
-        <h2 id="profile-heading">Profile</h2>
-        <p class="intro">I’m a Computer Science Honours student at Nelson Mandela University and a graduate in Computer Science and Mathematics. I enjoy understanding a problem, working through the reasoning behind it, and building software that people can use. My studies have strengthened my analytical foundation; my projects have helped me practise turning ideas into working applications. I’m looking for an opportunity to contribute to a team, keep learning, and grow as a software engineer.</p>
+      <section aria-labelledby="profile-heading"><h2 id="profile-heading">Profile</h2><p class="intro">I have completed my BSc Honours degree in Computer Science &amp; Information Systems at Nelson Mandela University and hold a BSc in Computer Science and Mathematics. I enjoy understanding a problem, working through practical solutions, and building software.</p></section>
+      <section aria-labelledby="education-heading"><h2 id="education-heading">Education</h2>
+        <div class="entry"><div class="entry-head"><h3>BSc Honours, Computer Science &amp; Information Systems</h3><span class="when">2026</span></div><p class="detail">Nelson Mandela University</p></div>
+        <div class="entry"><div class="entry-head"><h3>BSc Computer Science &amp; Mathematics</h3></div><p class="detail">Nelson Mandela University</p></div>
       </section>
-
-      <section aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <div class="entry">
-          <div class="entry-head"><h3>Computer Science Honours</h3><span class="when">Current</span></div>
-          <p class="detail">Nelson Mandela University · South Africa</p>
-          <p>I am continuing my studies at honours level, deepening my computer science knowledge and learning to approach unfamiliar technical questions with care and discipline.</p>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>BSc in Computer Science and Mathematics</h3><span class="when">Completed</span></div>
-          <p class="detail">Nelson Mandela University · South Africa</p>
-          <p>This degree gave me a foundation in computing and mathematical reasoning, and practice breaking complicated problems into smaller questions I can work through.</p>
-        </div>
+      <section aria-labelledby="work-heading"><h2 id="work-heading">Selected work</h2>
+        <div class="entry"><div class="entry-head"><h3>FitnessBuddy — adaptive e-coaching</h3><span class="when">Project</span></div><p class="detail">Kotlin · Android · Wear OS</p><p>An adaptive phone and smartwatch e-coaching app using the Adult Adapted Step Index, adjustable goals, and autonomy-supportive or controlling feedback.</p><div class="links"><a href="https://github.com/sandilerasimeni/FitnessBuddy-Honors-Project-" target="_blank" rel="noopener noreferrer">Source code</a></div></div>
+        <div class="entry"><div class="entry-head"><h3>SpotMe RideSharing</h3><span class="when">Project</span></div><p class="detail">Java · Android · SQLite</p><p>A ride-sharing prototype with passenger requests, driver-side request polling, and local SQLite persistence.</p><div class="links"><a href="https://github.com/sandilerasimeni/SpotMe-RideSharing" target="_blank" rel="noopener noreferrer">Source code</a></div></div>
+        <div class="entry"><div class="entry-head"><h3>Lineage Lab</h3><span class="when">Browser prototype</span></div><p class="detail">JavaScript · TensorFlow.js</p><p>A browser-only experiment in face detection and seeded random-walk portrait illustration; it does not infer ancestry or identity.</p><div class="links"><a href="/ancestral-lab/">Live demo</a><a href="https://github.com/sandilerasimeni/sandilerasimeni.github.io/tree/main/ancestral-lab" target="_blank" rel="noopener noreferrer">Source</a></div></div>
       </section>
-
-      <section aria-labelledby="work-heading">
-        <h2 id="work-heading">Selected work</h2>
-        <div class="entry">
-          <div class="entry-head"><h3>SpotMe — Android ride-sharing application</h3><span class="when">Project</span></div>
-          <p class="detail">Java · Android · SQLite</p>
-          <p>I’m building an Android ride-sharing app for passengers and drivers. Passengers can request rides, drivers can accept them, and the app supports live updates and local data storage. Working on both sides of the service has helped me think about how each person uses the app and how their information needs to stay in step.</p>
-          <div class="links"><a href="https://github.com/sandilerasimeni/SpotMe-RideSharing" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://sandilerasimeni.github.io/#projects">Project on my portfolio</a></div>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>Advanced programming coursework</h3><span class="when">Coursework</span></div>
-          <p>I use programming assignments to practise applying concepts from my studies in code. These are learning projects, not commercial deployments; I can explain the decisions and lessons behind the work.</p>
-          <div class="links"><a href="https://github.com/sandilerasimeni/Short-Projects-And-Assignments" target="_blank" rel="noopener noreferrer">First-semester assignments</a><a href="https://github.com/sandilerasimeni/Short-Projects-And-Assignments-2" target="_blank" rel="noopener noreferrer">Second-semester assignments</a></div>
-        </div>
-      </section>
-
-      <section aria-labelledby="approach-heading">
-        <h2 id="approach-heading">How I work</h2>
-        <div class="skill-story">
-          <strong>Programming</strong><p>I have worked with Java and Kotlin for application development, and C# and Python through my studies and projects. I’m ready to learn the tools a role requires.</p>
-          <strong>Problem solving</strong><p>Computer Science and Mathematics have taught me to break a problem into manageable parts, reason carefully about possible answers, and check my assumptions.</p>
-          <strong>Building for people</strong><p>My ride-sharing project has encouraged me to consider the needs of passengers and drivers, not just the code behind the application.</p>
-        </div>
-      </section>
-
-      <p class="closing">More about my work: <a href="https://sandilerasimeni.github.io/">sandilerasimeni.github.io</a> · References available on request.</p>
+      <section aria-labelledby="skills-heading"><h2 id="skills-heading">Skills</h2><p>Kotlin · Android · Wear OS · Java · C# · Python · SQL · TensorFlow.js · Git</p></section>
+      <p class="closing">More about my work: <a href="https://sandilerasimeni.github.io/">sandilerasimeni.github.io</a></p>
     </main>
   </body>
 </html>
