@@ -40,10 +40,10 @@ function addProjectStyles() {
   style.textContent = `
     .project-controls{display:grid;grid-template-columns:1fr minmax(190px,260px);gap:14px;align-items:center;margin:-12px 0 24px}
     .project-filters{display:flex;flex-wrap:wrap;gap:8px}
-    .project-filter,.project-search{font:600 11px var(--body);color:var(--ink);border:1px solid var(--line);border-radius:6px;background:#fff;padding:9px 12px}
+    .project-filter,.project-search{font:600 11px var(--body);color:var(--ink);border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 12px}
     .project-filter{cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-    .project-filter:hover,.project-filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-    .project-search{width:100%;outline:none}.project-search:focus{border-color:#8caf48;box-shadow:0 0 0 3px #8caf4826}
+    .project-filter:hover,.project-filter[aria-pressed="true"]{background:#1769d2;border-color:#1769d2;color:#fff}
+    .project-search{width:100%;outline:none}.project-search:focus{border-color:#ff8733;box-shadow:0 0 0 3px #ff873326}
     .project-status{font-size:11px;color:var(--muted);margin:-12px 0 18px}
     .project-card{animation:project-enter .35s ease both}
     .project-empty{grid-column:1/-1;padding:30px;border:1px dashed var(--line);border-radius:5px;color:var(--muted);text-align:center;font-size:13px}
