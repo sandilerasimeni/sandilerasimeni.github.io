@@ -145,6 +145,8 @@ function createProjectCard(repo, index) {
 function renderProjects(repositories) {
   if (!projectGrid || !projectSection) return;
 
+  const heading = projectGrid.closest('.container');
+  heading.querySelectorAll(':scope > .project-controls, :scope > .project-status').forEach((element) => element.remove());
   const controls = document.createElement('div');
   controls.className = 'project-controls';
   controls.innerHTML = '<div class="project-filters" aria-label="Filter projects"></div><input class="project-search" type="search" aria-label="Search projects" placeholder="Search my projects…">';
@@ -191,7 +193,6 @@ function renderProjects(repositories) {
   }
 
   search.addEventListener('input', updateVisibleProjects);
-  const heading = projectGrid.closest('.container');
   heading.insertBefore(controls, projectGrid);
   heading.insertBefore(status, projectGrid);
   updateVisibleProjects();
