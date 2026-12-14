@@ -75,6 +75,7 @@ h1 span, .section-heading h2 span { color: #789739; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .project-card { position: relative; min-height: 300px; padding: 27px; background: #f8f9f6; border: 1px solid #e7ebe4; border-radius: 5px; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; }
 .project-card:hover { border-color: #c4d2b2; transform: translateY(-2px); transition: transform .2s, border-color .2s; }
+.project-card.project-pinned { border-color: #c8d8ae; background: #f5f8ef; box-shadow: inset 3px 0 0 var(--green-dark); }
 .project-number { position: absolute; right: 25px; top: 22px; color: #a8b1a7; font-family: var(--display); font-size: 12px; }
 .project-topline { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; }
 .project-type { font-size: 9px; letter-spacing: .13em; font-weight: 700; color: #718342; }

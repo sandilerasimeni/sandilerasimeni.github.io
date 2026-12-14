@@ -2,6 +2,16 @@ const GITHUB_USER = 'sandilerasimeni';
 const PORTFOLIO_REPO = `${GITHUB_USER}.github.io`;
 const PROJECTS_CACHE_KEY = 'sandile-portfolio-projects-v1';
 const CACHE_TTL = 10 * 60 * 1000;
+const FEATURED_PROJECTS = {
+  KasiStreetFootball: {
+    title: 'Kasi Street Football',
+    description: 'A 3D Unity street-football game with a new ASP.NET Core 8 backend: layered services, EF Core and SQL Server, JWT authentication, Swagger, seeded match data, and 40 passing xUnit/Moq service tests. Docker Compose and GitHub Actions CI are included.',
+    type: 'UNITY · ASP.NET CORE 8 · C#',
+    language: 'C#',
+    topics: ['Unity', 'ASP.NET Core 8', 'EF Core', 'SQL Server', 'JWT', 'xUnit'],
+    pinned: true
+  }
+};
 
 const menuButton = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
@@ -71,9 +81,22 @@ function safeRepositoryUrl(url) {
   }
 }
 
+function getProjectInfo(repo) {
+  const featured = FEATURED_PROJECTS[repo.name];
+  return {
+    title: featured ? featured.title : repo.name.replace(/[-_]/g, ' '),
+    description: featured ? featured.description : repo.description || 'Explore the source code and details of this project on GitHub.',
+    type: featured ? featured.type : (repo.language || (repo.topics && repo.topics[0]) || 'GITHUB PROJECT').toUpperCase(),
+    language: featured ? featured.language : (repo.language || 'Other'),
+    topics: featured ? featured.topics : repo.topics || [],
+    pinned: Boolean(featured)
+  };
+}
+
 function createProjectCard(repo, index) {
+  const info = getProjectInfo(repo);
   const card = document.createElement('article');
-  card.className = 'project-card';
+  card.className = info.pinned ? 'project-card project-pinned' : 'project-card';
 
   const number = document.createElement('span');
   number.className = 'project-number';
@@ -83,20 +106,20 @@ function createProjectCard(repo, index) {
   topline.className = 'project-topline';
   const type = document.createElement('span');
   type.className = 'project-type';
-  type.textContent = (repo.language || (repo.topics && repo.topics[0]) || 'GITHUB PROJECT').toUpperCase();
+  type.textContent = info.type;
   const year = document.createElement('span');
   year.className = 'project-year';
   year.textContent = repo.updated_at ? new Date(repo.updated_at).getFullYear() : '';
   topline.append(type, year);
 
   const title = document.createElement('h3');
-  title.textContent = repo.name.replace(/[-_]/g, ' ');
+  title.textContent = info.title;
   const description = document.createElement('p');
-  description.textContent = repo.description || 'Explore the source code and details of this project on GitHub.';
+  description.textContent = info.description;
 
   const tags = document.createElement('div');
   tags.className = 'tags';
-  const labels = [...new Set([repo.language, ...(repo.topics || []).slice(0, 3)].filter(Boolean))].slice(0, 4);
+  const labels = [...new Set([info.language, ...info.topics].filter(Boolean))].slice(0, 6);
   labels.forEach((label) => {
     const tag = document.createElement('span');
     tag.textContent = label;
@@ -114,8 +137,8 @@ function createProjectCard(repo, index) {
   link.append(arrow);
 
   card.append(number, topline, title, description, tags, link);
-  card.dataset.language = repo.language || 'Other';
-  card.dataset.search = `${repo.name} ${repo.description || ''} ${repo.language || ''} ${(repo.topics || []).join(' ')}`.toLowerCase();
+  card.dataset.language = info.language;
+  card.dataset.search = `${info.title} ${info.description} ${info.language} ${info.topics.join(' ')}`.toLowerCase();
   return card;
 }
 
@@ -131,7 +154,7 @@ function renderProjects(repositories) {
   status.className = 'project-status';
   status.setAttribute('aria-live', 'polite');
 
-  const languages = [...new Set(repositories.map((repo) => repo.language).filter(Boolean))].sort();
+  const languages = [...new Set(repositories.map((repo) => getProjectInfo(repo).language).filter(Boolean))].sort();
   const categories = ['All', ...languages];
   let activeCategory = 'All';
 
@@ -152,8 +175,9 @@ function renderProjects(repositories) {
   function updateVisibleProjects() {
     const query = search.value.trim().toLowerCase();
     const matching = repositories.filter((repo) => {
-      const matchesCategory = activeCategory === 'All' || (repo.language || 'Other') === activeCategory;
-      const searchable = `${repo.name} ${repo.description || ''} ${repo.language || ''} ${(repo.topics || []).join(' ')}`.toLowerCase();
+      const info = getProjectInfo(repo);
+      const matchesCategory = activeCategory === 'All' || info.language === activeCategory;
+      const searchable = `${info.title} ${info.description} ${info.language} ${info.topics.join(' ')}`.toLowerCase();
       return matchesCategory && searchable.includes(query);
     });
     projectGrid.replaceChildren(...matching.map(createProjectCard));
@@ -188,7 +212,10 @@ async function loadProjects() {
     const repos = await response.json();
     const projects = repos
       .filter((repo) => repo.name.toLowerCase() !== PORTFOLIO_REPO.toLowerCase() && !repo.fork && !repo.archived && !repo.private)
-      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+      .sort((a, b) => {
+        const featuredDifference = Number(Boolean(FEATURED_PROJECTS[b.name])) - Number(Boolean(FEATURED_PROJECTS[a.name]));
+        return featuredDifference || new Date(b.updated_at) - new Date(a.updated_at);
+      });
     saveCachedProjects(projects);
     renderProjects(projects);
   } catch (error) {
